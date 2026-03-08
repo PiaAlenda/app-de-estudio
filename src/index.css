@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700&display=swap');
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  --color-medical-blue: #0EA5E9;
+  --color-health-teal: #10B981;
+  --color-slate-mist: #F8FAFC;
+  --color-coral-warn: #F43F5E;
+}
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  @apply bg-slate-50 text-slate-900 overflow-x-hidden selection:bg-sky-100 selection:text-sky-900;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overscroll-behavior: none;
+}
+
+#root {
+  @apply min-h-full flex flex-col;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Animations with Hardware Acceleration */
+@keyframes float {
+  0% {
+    transform: translateY(0px) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translateY(-10px) translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translateY(0px) translate3d(0, 0, 0);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  @apply bg-white/80 backdrop-blur-xl border border-white/40 shadow-2xl;
+}
+
+.medical-gradient-bg {
+  @apply bg-linear-to-br from-blue-600 via-sky-500 to-indigo-700;
+}
+
+/* Performance Utilities */
+.accelerated {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Scrollbar Customization - Hidden on mobile */
+@media (max-width: 640px) {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  * {
+    scrollbar-width: none;
+  }
+}
+
+/* Mobile height adjustments */
+@media (max-height: 700px) {
+  .compact-hide {
+    display: none;
+  }
+
+  .compact-p {
+    @apply p-4;
+  }
+
+  .compact-gap {
+    @apply gap-2;
+  }
+}
+
+/* Custom Utilities */
+.text-balance {
+  text-wrap: balance;
+}
