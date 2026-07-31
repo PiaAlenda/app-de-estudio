@@ -14,26 +14,23 @@ export const WelcomeScreen = ({ onStart }: Props) => {
     };
 
     return (
-        <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 bg-slate-50 relative overflow-hidden selection:bg-sky-100 selection:text-sky-900">
-            {/* Background pattern */}
-            <div className="absolute inset-0 medical-gradient-bg opacity-5 -z-10" />
-
-            <div className="w-full max-w-sm flex flex-col items-center animate-in fade-in zoom-in duration-700 min-h-0">
-                <div className="mb-6 sm:mb-10 text-center shrink-0">
-                    <div className="w-16 h-16 sm:w-24 sm:h-24 medical-gradient-bg rounded-[1.5rem] sm:rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-sky-200 mx-auto mb-4 sm:mb-6 animate-float accelerated">
+        <div className="flex-1 flex flex-col items-center justify-center p-6 bg-[#F4F3EF] relative overflow-hidden">
+            <div className="w-full max-w-sm flex flex-col items-center animate-fade-up min-h-0">
+                <div className="mb-8 text-center shrink-0">
+                    <div className="w-20 h-20 bg-[#E2E8E4] rounded-[24px] flex items-center justify-center shadow-[0px_10px_30px_rgba(0,0,0,0.03)] mx-auto mb-5 animate-float accelerated">
                         <img
                             src="/images/logo.png"
                             alt="NeuroQuest Logo"
-                            className="w-10 h-10 sm:w-14 sm:h-14 object-contain"
+                            className="w-11 h-11 object-contain"
                         />
                     </div>
-                    <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tighter mb-1 sm:mb-2 leading-none">NeuroQuest</h1>
-                    <p className="text-sky-600 font-bold text-[10px] sm:text-xs uppercase tracking-[0.3em]"></p>
+                    <h1 className="text-4xl font-extrabold text-[#2C3E45] tracking-tight mb-1 leading-none font-heading">NeuroQuest</h1>
+                    <p className="text-[#8B9DA8] font-medium text-xs tracking-wider">Active Recall · Neurociencia</p>
                 </div>
 
-                <div className="w-full glass-panel rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-10 shadow-2xl shadow-slate-200/50 border border-white shrink-0">
-                    <div className="mb-6 sm:mb-8">
-                        <label htmlFor="name" className="block text-[10px] sm:text-xs font-black text-slate-400 uppercase tracking-widest mb-3 sm:mb-4 ml-1">
+                <div className="w-full bg-[#E2E8E4] rounded-[24px] p-8 shadow-[0px_10px_30px_rgba(0,0,0,0.03)]">
+                    <div className="mb-6">
+                        <label htmlFor="name" className="block text-[11px] font-bold text-[#8B9DA8] uppercase tracking-wider mb-3 ml-1">
                             ¿Cómo es tu nombre?
                         </label>
                         <input
@@ -43,38 +40,38 @@ export const WelcomeScreen = ({ onStart }: Props) => {
                             onChange={(e) => setName(e.target.value)}
                             onKeyDown={(e) => e.key === 'Enter' && handleStart()}
                             placeholder="Ej: Pepe"
-                            className="w-full bg-slate-100 border-2 border-transparent focus:border-sky-500 focus:bg-white p-4 sm:p-5 rounded-xl sm:rounded-2xl text-slate-900 font-bold placeholder:text-slate-300 outline-hidden transition-all text-sm sm:text-base accelerated"
+                            className="w-full bg-[#F4F3EF] border-2 border-transparent focus:border-[#C86D51]/40 focus:bg-white p-4 rounded-2xl text-[#2C3E45] font-bold placeholder:text-[#BCC8D0] outline-hidden transition-all text-sm accelerated"
                         />
                     </div>
 
                     <button
                         onClick={handleStart}
-                        className="cursor-pointer w-full py-4 sm:py-5 bg-slate-900 text-white font-bold rounded-xl sm:rounded-2xl shadow-xl hover:bg-slate-800 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 group accelerated"
+                        className="cursor-pointer w-full py-4 bg-[#2C3E45] text-white font-bold rounded-2xl shadow-[0px_10px_30px_rgba(0,0,0,0.06)] hover:bg-[#3a5260] hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-3 group accelerated"
                     >
-                        <span className="text-sm sm:text-base">Empezar a estudiar</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <span className="text-sm">Empezar a estudiar</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12" />
                             <polyline points="12 5 19 12 12 19" />
                         </svg>
                     </button>
 
-                    <p className="mt-4 sm:mt-6 text-center text-slate-400 text-[9px] sm:text-[10px] font-medium leading-relaxed">
-                        Sistema basado en <span className="text-sky-500 font-bold">Active Recall</span> y <span className="text-sky-500 font-bold">Neurociencia</span>.
+                    <p className="mt-5 text-center text-[#BCC8D0] text-[10px] font-medium leading-relaxed">
+                        Sistema basado en <span className="text-[#4A7C59] font-bold">Active Recall</span> y <span className="text-[#4A7C59] font-bold">Neurociencia</span>.
                     </p>
                 </div>
 
-                <div className="mt-6 sm:mt-10 flex gap-4 sm:gap-6 shrink-0 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                <div className="mt-8 flex gap-6 shrink-0">
                     <div className="flex flex-col items-center">
-                        <span className="text-xl sm:text-2xl mb-1">🧠</span>
-                        <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Memoria</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 mb-1 text-[#8B9DA8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 2-2 3-4 5-2-2-4-3-4-5a4 4 0 0 1 4-4z"/><path d="M12 12v4"/><path d="M6 22c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+                        <span className="text-[9px] font-bold text-[#8B9DA8] uppercase tracking-wider">Memoria</span>
                     </div>
                     <div className="flex flex-col items-center">
-                        <span className="text-xl sm:text-2xl mb-1">⚡</span>
-                        <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Rapidez</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 mb-1 text-[#8B9DA8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <span className="text-[9px] font-bold text-[#8B9DA8] uppercase tracking-wider">Rapidez</span>
                     </div>
                     <div className="flex flex-col items-center">
-                        <span className="text-xl sm:text-2xl mb-1">🏆</span>
-                        <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Logros</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 mb-1 text-[#8B9DA8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                        <span className="text-[9px] font-bold text-[#8B9DA8] uppercase tracking-wider">Logros</span>
                     </div>
                 </div>
             </div>

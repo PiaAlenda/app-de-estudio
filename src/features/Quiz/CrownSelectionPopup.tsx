@@ -8,23 +8,23 @@ interface Props {
 
 export const CrownSelectionPopup = ({ onSelect, wonCrowns }: Props) => {
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 animate-in fade-in duration-300">
-            <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-md" />
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 animate-fade-up">
+            <div className="fixed inset-0 bg-[#2C3E45]/40 backdrop-blur-sm" />
 
-            <div className="max-w-md w-full glass-panel rounded-[3rem] p-10 text-center relative z-10 animate-in zoom-in slide-in-from-bottom-10 duration-500">
-                <div className="w-24 h-24 bg-amber-400 rounded-3xl flex items-center justify-center text-white mx-auto mb-8 shadow-2xl shadow-amber-200 animate-float">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z" /><path d="M12 17H12" /></svg>
+            <div className="max-w-md w-full bg-[#E2E8E4] rounded-[24px] p-8 text-center relative z-10 animate-scale-in shadow-[0px_20px_60px_rgba(0,0,0,0.06)]">
+                <div className="w-20 h-20 bg-[#C86D51]/10 rounded-[24px] flex items-center justify-center text-[#C86D51] mx-auto mb-6 animate-float">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z" /><path d="M12 17H12" /></svg>
                 </div>
 
-                <h2 className="text-sm font-bold text-amber-600 uppercase tracking-[0.2em] mb-4">¡Desafío por la Corona!</h2>
-                <h1 className="text-3xl font-black text-slate-900 mb-4 leading-tight">
+                <h2 className="text-xs font-bold text-[#C86D51] uppercase tracking-wider mb-3">Desafío por la Corona</h2>
+                <h1 className="text-2xl font-bold text-[#2C3E45] mb-3 leading-tight font-heading">
                     Elegí tu módulo
                 </h1>
-                <p className="text-slate-500 mb-10 font-medium">
+                <p className="text-[#8B9DA8] mb-8 text-sm font-medium">
                     Seleccioná el tema por el cual querés ganar la corona. Si perdés, tu progreso se reinicia.
                 </p>
 
-                <div className="grid grid-cols-2 gap-4 mb-10">
+                <div className="grid grid-cols-2 gap-3 mb-8">
                     {topics.map((topic) => {
                         const hasCrown = wonCrowns.includes(topic.id);
                         return (
@@ -32,21 +32,31 @@ export const CrownSelectionPopup = ({ onSelect, wonCrowns }: Props) => {
                                 key={topic.id}
                                 disabled={hasCrown}
                                 onClick={() => onSelect(topic)}
-                                className={`p-6 rounded-3xl border-2 flex flex-col items-center justify-center gap-3 transition-all duration-300
-                  ${hasCrown
-                                        ? 'border-amber-200 bg-amber-50 opacity-40 grayscale -z-10 cursor-not-allowed'
-                                        : 'border-slate-100 bg-slate-50 hover:border-sky-500 hover:bg-sky-50 active:scale-95'}
-                `}
+                                className={`p-5 rounded-[24px] border-2 flex flex-col items-center justify-center gap-2 transition-all duration-300 relative
+                                    ${hasCrown
+                                        ? 'border-[#E2E8E4] bg-[#EAE5DF] opacity-40 cursor-not-allowed'
+                                        : 'border-[#F4F3EF] bg-[#F4F3EF] hover:border-[#C86D51]/30 hover:bg-white active:scale-95'}
+                                `}
                             >
-                                <span className="text-2xl">
-                                    {topic.id === 'laringe' ? '🎙️' : topic.id === 'oido' ? '👂' : topic.id === 'pares-craneales' ? '🧠' : '🔬'}
-                                </span>
-                                <span className="text-[10px] font-black text-slate-800 uppercase tracking-tighter leading-tight">
+                                {topic.id === 'biologia-cerebro' ? (
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 2-2 3-4 5-2-2-4-3-4-5a4 4 0 0 1 4-4z"/><path d="M12 12v4"/><path d="M6 22c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+                                ) : topic.id === 'piaget' ? (
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4 3.6-8 8-8s8 4 8 8"/><path d="M20 8l-4 4"/><path d="M4 8l4 4"/></svg>
+                                ) : topic.id === 'fases-vida' ? (
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                                ) : topic.id === 'logica-pensamiento' ? (
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+                                ) : topic.id === 'vinculos-sociedad' ? (
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                                ) : (
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                )}
+                                <span className="text-[10px] font-bold text-[#2C3E45] uppercase tracking-tight leading-tight">
                                     {topic.title.split(' ').pop()}
                                 </span>
                                 {hasCrown && (
-                                    <div className="absolute top-2 right-2 text-amber-500 scale-75">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z" /></svg>
+                                    <div className="absolute top-2 right-2 text-[#C86D51]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z" /></svg>
                                     </div>
                                 )}
                             </button>
@@ -54,7 +64,7 @@ export const CrownSelectionPopup = ({ onSelect, wonCrowns }: Props) => {
                     })}
                 </div>
 
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                <p className="text-[10px] font-bold text-[#BCC8D0] uppercase tracking-wider">
                     ¿Estás listo para el recall extremo?
                 </p>
             </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { AppState, UserSession, Topic } from './types';
 import { WelcomeScreen } from './features/WelcomeScreen';
 import { TopicSelect } from './features/TopicSelect';
@@ -6,12 +6,9 @@ import { QuizManager } from './features/Quiz/QuizManager';
 import { SummaryScreen } from './features/SummaryScreen';
 import { CrownSelectionPopup } from './features/Quiz/CrownSelectionPopup';
 import { topics } from './data/anatomy_data';
+import { loadSave, writeSave, clearSave, type QuizProgress } from './lib/save';
 
-function App() {
-  const [appState, setAppState] = useState<AppState>('WELCOME');
-  const [showCrownPopup, setShowCrownPopup] = useState(false);
-  const [isCrownQuest, setIsCrownQuest] = useState(false);
-  const [session, setSession] = useState<UserSession>({
+const defaultSession: UserSession = {
     name: '',
     selectedTopicId: null,
     score: 0,
@@ -21,134 +18,170 @@ function App() {
     crowns: [],
     currentQuestionIndex: 0,
     answers: {},
-  });
+};
 
-  const handleStart = (name: string) => {
-    setSession(prev => ({ ...prev, name }));
-    setAppState('TOPIC_SELECTION');
-  };
+function App() {
+    const [appState, setAppState] = useState<AppState>(() => loadSave()?.appState ?? 'WELCOME');
+    const [showCrownPopup, setShowCrownPopup] = useState(false);
+    const [isCrownQuest, setIsCrownQuest] = useState(() => loadSave()?.isCrownQuest ?? false);
+    const [session, setSession] = useState<UserSession>(() => loadSave()?.session ?? defaultSession);
+    const [quizProgress, setQuizProgress] = useState<QuizProgress | null>(() => loadSave()?.quiz ?? null);
 
-  const handleSpinEnd = (topic: Topic) => {
-    setSession(prev => ({
-      ...prev,
-      selectedTopicId: topic.id,
-      currentQuestionIndex: 0,
-      answers: {}
-    }));
-    setIsCrownQuest(false);
-    setAppState('QUIZ');
-  };
+    useEffect(() => {
+        writeSave({ version: 1, appState, session, isCrownQuest, quiz: quizProgress });
+    }, [appState, session, isCrownQuest, quizProgress]);
 
-  const handleQuizFinish = (pointsGained: number) => {
-    setSession(prev => {
-      let newPoints = prev.points;
-      let newCrowns = [...prev.crowns];
-      let newNeurons = prev.neurons;
-      let newStreak = pointsGained > 0 ? prev.streak + 1 : 0;
+    const handleStart = (name: string) => {
+        setSession(prev => ({ ...prev, name }));
+        setAppState('TOPIC_SELECTION');
+    };
 
-      // Neurons calculation: +3 per correct answer
-      // + bonus for streak
-      if (pointsGained > 0) {
-        newNeurons += 3;
-        if (newStreak >= 3) newNeurons += 10; // Streak bonus
-      }
+    const handleExit = () => {
+        clearSave();
+        setSession(defaultSession);
+        setQuizProgress(null);
+        setIsCrownQuest(false);
+        setShowCrownPopup(false);
+        setAppState('WELCOME');
+    };
 
-      if (isCrownQuest) {
-        if (pointsGained > 0 && prev.selectedTopicId && !newCrowns.includes(prev.selectedTopicId)) {
-          newCrowns.push(prev.selectedTopicId);
+    const handleSpinEnd = (topic: Topic) => {
+        setSession(prev => ({
+            ...prev,
+            selectedTopicId: topic.id,
+            currentQuestionIndex: 0,
+            answers: {}
+        }));
+        setIsCrownQuest(false);
+        setQuizProgress(null);
+        setAppState('QUIZ');
+    };
+
+    const handleQuizFinish = (pointsGained: number) => {
+        setSession(prev => {
+            let newPoints = prev.points;
+            const newCrowns = [...prev.crowns];
+            let newNeurons = prev.neurons;
+            const newStreak = pointsGained > 0 ? prev.streak + 1 : 0;
+
+            // Neurons calculation: +3 per correct answer
+            // + bonus for streak
+            if (pointsGained > 0) {
+                newNeurons += 3;
+                if (newStreak >= 3) newNeurons += 10; // Streak bonus
+            }
+
+            if (isCrownQuest) {
+                if (pointsGained > 0 && prev.selectedTopicId && !newCrowns.includes(prev.selectedTopicId)) {
+                    newCrowns.push(prev.selectedTopicId);
+                }
+                newPoints = 0; // Reset progress after challenge
+            } else {
+                newPoints = prev.points + pointsGained;
+            }
+
+            return {
+                ...prev,
+                points: newPoints,
+                neurons: newNeurons,
+                streak: newStreak,
+                crowns: newCrowns,
+                score: prev.score + pointsGained
+            };
+        });
+
+        setQuizProgress(null);
+        setAppState('SUMMARY');
+    };
+
+    const handleRestart = () => {
+        // Check for crown challenge trigger
+        if (session.points >= 4) {
+            setShowCrownPopup(true);
+            return;
         }
-        newPoints = 0; // Reset progress after challenge
-      } else {
-        newPoints = prev.points + pointsGained;
-      }
 
-      return {
-        ...prev,
-        points: newPoints,
-        neurons: newNeurons,
-        streak: newStreak,
-        crowns: newCrowns,
-        score: prev.score + pointsGained
-      };
-    });
+        setSession(prev => ({
+            ...prev,
+            selectedTopicId: null,
+            currentQuestionIndex: 0,
+            answers: {},
+        }));
+        setQuizProgress(null);
+        setAppState('TOPIC_SELECTION');
+    };
 
-    setAppState('SUMMARY');
-  };
+    const startCrownQuest = (topic: Topic) => {
+        setShowCrownPopup(false);
+        setIsCrownQuest(true);
+        setSession(prev => ({
+            ...prev,
+            selectedTopicId: topic.id,
+            currentQuestionIndex: 0,
+            answers: {}
+        }));
+        setQuizProgress(null);
+        setAppState('QUIZ');
+    };
 
-  const handleRestart = () => {
-    // Check for crown challenge trigger
-    if (session.points >= 4) {
-      setShowCrownPopup(true);
-      return;
-    }
+    const currentTopic = topics.find(t => t.id === session.selectedTopicId);
 
-    setSession(prev => ({
-      ...prev,
-      selectedTopicId: null,
-      currentQuestionIndex: 0,
-      answers: {},
-    }));
-    setAppState('TOPIC_SELECTION');
-  };
+    return (
+        <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#F4F3EF]">
+            {/* Breathing halo background */}
+            <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+                <div className="absolute -top-1/2 -left-1/2 w-full h-full rounded-full bg-[#C86D51]/5 blur-[120px] animate-breathe" />
+                <div className="absolute -bottom-1/3 -right-1/4 w-3/4 h-3/4 rounded-full bg-[#4A7C59]/5 blur-[100px] animate-breathe" style={{ animationDelay: '-2s' }} />
+            </div>
 
-  const startCrownQuest = (topic: Topic) => {
-    setShowCrownPopup(false);
-    setIsCrownQuest(true);
-    setSession(prev => ({
-      ...prev,
-      selectedTopicId: topic.id,
-      currentQuestionIndex: 0,
-      answers: {}
-    }));
-    setAppState('QUIZ');
-  };
+            <div className="flex-1 relative flex flex-col overflow-hidden">
+                {appState === 'WELCOME' && (
+                    <WelcomeScreen onStart={handleStart} />
+                )}
 
-  const currentTopic = topics.find(t => t.id === session.selectedTopicId);
+                {appState === 'TOPIC_SELECTION' && (
+                    <TopicSelect
+                        onSpinEnd={handleSpinEnd}
+                        onExit={handleExit}
+                        userName={session.name}
+                        wonCrowns={session.crowns}
+                        questProgress={session.points}
+                    />
+                )}
 
-  return (
-    <div className="h-screen w-screen overflow-hidden flex flex-col bg-slate-50 selection:bg-sky-100 selection:text-sky-900">
-      <div className="flex-1 relative flex flex-col overflow-hidden">
-        {appState === 'WELCOME' && (
-          <WelcomeScreen onStart={handleStart} />
-        )}
+                {appState === 'QUIZ' && currentTopic && (
+                    <QuizManager
+                        topic={currentTopic}
+                        onFinish={handleQuizFinish}
+                        initialQuizProgress={quizProgress}
+                        onProgressChange={setQuizProgress}
+                    />
+                )}
 
-        {appState === 'TOPIC_SELECTION' && (
-          <TopicSelect
-            onSpinEnd={handleSpinEnd}
-            userName={session.name}
-            wonCrowns={session.crowns}
-            questProgress={session.points}
-          />
-        )}
+                {appState === 'SUMMARY' && currentTopic && (
+                    <SummaryScreen
+                        session={session}
+                        topic={currentTopic}
+                        onRestart={handleRestart}
+                    />
+                )}
+            </div>
 
-        {appState === 'QUIZ' && currentTopic && (
-          <QuizManager topic={currentTopic} onFinish={handleQuizFinish} />
-        )}
+            {showCrownPopup && (
+                <CrownSelectionPopup
+                    wonCrowns={session.crowns}
+                    onSelect={startCrownQuest}
+                />
+            )}
 
-        {appState === 'SUMMARY' && currentTopic && (
-          <SummaryScreen
-            session={session}
-            topic={currentTopic}
-            onRestart={handleRestart}
-          />
-        )}
-      </div>
-
-      {showCrownPopup && (
-        <CrownSelectionPopup
-          wonCrowns={session.crowns}
-          onSelect={startCrownQuest}
-        />
-      )}
-
-      {/* Footer Branding - Compact on mobile */}
-      {appState !== 'WELCOME' && (
-        <footer className="py-3 px-4 text-center text-slate-400 text-[10px] font-bold tracking-widest bg-white/50 backdrop-blur-sm border-t border-slate-100 shrink-0">
-          <p>⭑⭑⭑⭑© DALE B VOS PODES ⭑⭑⭑⭑</p>
-        </footer>
-      )}
-    </div>
-  );
+            {/* Footer Branding - Compact */}
+            {appState !== 'WELCOME' && (
+                <footer className="py-3 px-4 text-center text-[#3B5866] text-[11px] font-bold tracking-widest bg-[#E2E8E4]/80 backdrop-blur-sm border-t border-[#D5DDD8] shrink-0">
+                    <p>NEUROQUEST · DALE MI AMOR VOS PODES</p>
+                </footer>
+            )}
+        </div>
+    );
 }
 
 export default App;

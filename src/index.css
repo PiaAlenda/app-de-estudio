@@ -1,24 +1,32 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700&display=swap');
 
 @theme {
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Outfit', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', 'Plus Jakarta Sans', sans-serif;
 
-  --color-medical-blue: #0EA5E9;
-  --color-health-teal: #10B981;
-  --color-slate-mist: #F8FAFC;
-  --color-coral-warn: #F43F5E;
+  --color-linen: #F4F3EF;
+  --color-sage: #E2E8E4;
+  --color-sand: #EAE5DF;
+  --color-slate-deep: #2C3E45;
+  --color-terracotta: #C86D51;
+  --color-forest: #4A7C59;
+  --color-slate-muted: #8B9DA8;
+  --color-slate-light: #BCC8D0;
+
+  --shadow-zen: 0px 10px 30px rgba(0, 0, 0, 0.03);
+  --shadow-zen-lg: 0px 20px 60px rgba(0, 0, 0, 0.04);
+  --shadow-zen-glow-green: 0 0 24px rgba(74, 124, 89, 0.25);
+  --shadow-zen-glow-terracotta: 0 0 24px rgba(200, 109, 81, 0.25);
 }
 
 :root {
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Outfit', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', 'Plus Jakarta Sans', sans-serif;
 }
 
 body {
   font-family: var(--font-sans);
-  @apply bg-slate-50 text-slate-900 overflow-x-hidden selection:bg-sky-100 selection:text-sky-900;
+  @apply bg-[#F4F3EF] text-[#2C3E45] overflow-x-hidden;
   min-height: 100vh;
   min-height: 100dvh;
   overscroll-behavior: none;
@@ -28,27 +36,14 @@ body {
   @apply min-h-full flex flex-col;
 }
 
-h1,
-h2,
-h3,
-h4,
-.font-heading {
+h1, h2, h3, h4, .font-heading {
   font-family: var(--font-heading);
 }
 
-/* Animations with Hardware Acceleration */
 @keyframes float {
-  0% {
-    transform: translateY(0px) translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: translateY(-10px) translate3d(0, 0, 0);
-  }
-
-  100% {
-    transform: translateY(0px) translate3d(0, 0, 0);
-  }
+  0% { transform: translateY(0px) translate3d(0, 0, 0); }
+  50% { transform: translateY(-8px) translate3d(0, 0, 0); }
+  100% { transform: translateY(0px) translate3d(0, 0, 0); }
 }
 
 .animate-float {
@@ -56,49 +51,72 @@ h4,
   will-change: transform;
 }
 
-/* Glassmorphism Styles */
-.glass-panel {
-  @apply bg-white/80 backdrop-blur-xl border border-white/40 shadow-2xl;
+@keyframes breathe {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.08); }
 }
 
-.medical-gradient-bg {
-  @apply bg-linear-to-br from-blue-600 via-sky-500 to-indigo-700;
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
-/* Performance Utilities */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out forwards;
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s ease-out forwards;
+}
+
 .accelerated {
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   perspective: 1000px;
 }
 
-/* Scrollbar Customization - Hidden on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (max-width: 640px) {
-  ::-webkit-scrollbar {
-    display: none;
-  }
-
-  * {
-    scrollbar-width: none;
-  }
+  ::-webkit-scrollbar { display: none; }
+  * { scrollbar-width: none; }
 }
 
-/* Mobile height adjustments */
 @media (max-height: 700px) {
-  .compact-hide {
-    display: none;
-  }
-
-  .compact-p {
-    @apply p-4;
-  }
-
-  .compact-gap {
-    @apply gap-2;
-  }
+  .compact-hide { display: none; }
+  .compact-p { @apply p-4; }
+  .compact-gap { @apply gap-2; }
 }
 
-/* Custom Utilities */
 .text-balance {
   text-wrap: balance;
+}
+
+@keyframes sad-float {
+  0% { opacity: 0; transform: translateY(0) translateX(0) scale(0.3); }
+  12% { opacity: 1; transform: translateY(-8px) translateX(6px) scale(1); }
+  75% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-130px) translateX(30px) scale(0.6); }
+}
+
+.animate-sad-float {
+  animation: sad-float 2.8s ease-out forwards;
+  will-change: transform, opacity;
 }

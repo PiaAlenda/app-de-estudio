@@ -11,27 +11,24 @@ export const SummaryScreen = ({ session, topic, onRestart }: Props) => {
     const percentage = Math.round((session.score / maxScore) * 100);
 
     let Title = "¡Buen trabajo!";
-    let Message = "Sigue practicando para dominar la anatomía.";
-    let IconColor = "text-sky-500 bg-sky-50";
+    let Message = "Sigue practicando para dominar la psicología.";
+    let IconColor = "text-[#8B9DA8] bg-[#E2E8E4]";
 
     if (percentage === 100) {
         Title = "¡Excelente, " + session.name + "!";
         Message = "Has demostrado un dominio total de este módulo. ¡Sos un experto!";
-        IconColor = "text-emerald-500 bg-emerald-50";
+        IconColor = "text-[#4A7C59] bg-[#4A7C59]/10";
     } else if (percentage >= 70) {
         Title = "¡Muy bien, " + session.name + "!";
         Message = "Tenés una base sólida. ¡Un par de repasos más y llegás al 100%!";
-        IconColor = "text-emerald-400 bg-emerald-50";
+        IconColor = "text-[#C86D51] bg-[#C86D51]/10";
     }
 
     return (
-        <div className="flex-1 flex flex-col min-h-0 bg-slate-50 relative overflow-hidden selection:bg-sky-100 selection:text-sky-900">
-            {/* Decorative background */}
-            <div className="absolute inset-0 medical-gradient-bg opacity-5 -z-10" />
-
-            <div className="flex-1 flex flex-col max-w-md mx-auto w-full p-4 sm:p-10 text-center animate-in fade-in zoom-in duration-700 min-h-0 overflow-y-auto no-scrollbar pb-6 accelerated">
-                <div className={`inline-flex items-center justify-center w-16 h-16 sm:w-24 sm:h-24 rounded-2xl sm:rounded-3xl mb-4 sm:mb-8 animate-float shrink-0 ${IconColor}`}>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 sm:w-12 sm:h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <div className="flex-1 flex flex-col min-h-0 bg-[#F4F3EF] relative overflow-hidden">
+            <div className="flex-1 flex flex-col max-w-md mx-auto w-full p-6 text-center animate-fade-up min-h-0 overflow-y-auto no-scrollbar pb-6 accelerated">
+                <div className={`inline-flex items-center justify-center w-16 h-16 rounded-[24px] mb-5 animate-float shrink-0 mx-auto ${IconColor}`}>
+                    <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
                         <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
                         <path d="M4 22h16" />
@@ -41,76 +38,76 @@ export const SummaryScreen = ({ session, topic, onRestart }: Props) => {
                     </svg>
                 </div>
 
-                <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 mb-2 tracking-tight leading-tight shrink-0 text-balance">{Title}</h1>
-                <p className="text-slate-500 mb-6 sm:mb-10 text-sm sm:text-lg font-medium leading-relaxed shrink-0">{Message}</p>
+                <h1 className="text-2xl font-bold text-[#2C3E45] mb-2 tracking-tight leading-tight shrink-0 text-balance font-heading">{Title}</h1>
+                <p className="text-[#8B9DA8] mb-8 text-sm font-medium leading-relaxed shrink-0">{Message}</p>
 
-                {/* Crown & Points Progress - Compact Row */}
-                <div className="mb-6 sm:mb-8 flex flex-col items-center shrink-0">
-                    <div className="flex gap-2 sm:gap-3 mb-4">
+                {/* Crown Progress */}
+                <div className="mb-6 flex flex-col items-center shrink-0">
+                    <div className="flex gap-3 mb-4">
                         {Array.from({ length: 4 }).map((_, i) => (
                             <div
                                 key={i}
-                                className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all duration-700 accelerated ${i < session.crowns.length ? 'bg-amber-400 text-white scale-110 rotate-12 shadow-xl' : 'bg-slate-100 text-slate-300'}`}
+                                className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-700 accelerated ${i < session.crowns.length ? 'bg-[#C86D51] text-white shadow-[0px_10px_30px_rgba(200,109,81,0.15)]' : 'bg-[#EAE5DF] text-[#8B9DA8]'}`}
                             >
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z" /><path d="M12 17H12" /></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z" /><path d="M12 17H12" /></svg>
                             </div>
                         ))}
                     </div>
 
-                    <div className="w-full max-w-[180px] sm:max-w-[200px] flex items-center gap-2">
-                        <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div className="w-full max-w-[180px] flex items-center gap-2">
+                        <div className="flex-1 h-2 bg-[#EAE5DF] rounded-full overflow-hidden">
                             <div
-                                className="h-full bg-amber-400 transition-all duration-1000 accelerated"
+                                className="h-full bg-[#C86D51] transition-all duration-1000 accelerated"
                                 style={{ width: `${(session.points / 3) * 100}%` }}
                             />
                         </div>
-                        <span className="text-[9px] font-black text-amber-500 whitespace-nowrap">{session.points}/3 Pts</span>
+                        <span className="text-[9px] font-bold text-[#C86D51] whitespace-nowrap">{session.points}/3 Pts</span>
                     </div>
                 </div>
 
                 {session.crowns.length >= 4 && (
-                    <div className="mb-6 sm:mb-10 p-4 sm:p-6 medical-gradient-bg rounded-2xl sm:rounded-[2.5rem] shadow-2xl shadow-sky-200 animate-bounce shrink-0 accelerated">
-                        <h3 className="text-white font-black text-sm sm:text-xl mb-1 leading-none">¡Cerebro Maestro! 🧠</h3>
-                        <p className="text-sky-100 text-[10px] sm:text-base font-medium tracking-wide italic leading-none">Tus sinapsis están a nivel experto.</p>
+                    <div className="mb-6 p-5 bg-[#4A7C59]/10 rounded-[24px] border border-[#4A7C59]/20 animate-fade-up shrink-0">
+                        <h3 className="text-[#4A7C59] font-bold text-sm mb-1 leading-none font-heading">¡Cerebro Maestro!</h3>
+                        <p className="text-[#8B9DA8] text-xs font-medium italic leading-none">Tus sinapsis están a nivel experto.</p>
                     </div>
                 )}
 
-                {/* Neurons & Streak Display - Optimized for Mobile */}
-                <div className="bg-white border-2 border-slate-100 rounded-2xl sm:rounded-[2.5rem] p-6 sm:p-8 mb-6 sm:mb-10 shadow-xl shadow-slate-200/50 relative overflow-hidden group shrink-0">
-                    <div className="relative z-10 flex flex-col items-center">
+                {/* Neurons & Streak */}
+                <div className="bg-[#E2E8E4] rounded-[24px] p-6 shadow-[0px_10px_30px_rgba(0,0,0,0.03)] mb-6 shrink-0">
+                    <div className="flex flex-col items-center">
                         <div className="flex items-baseline gap-2 mb-1">
-                            <span className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tighter leading-none">{session.neurons}</span>
-                            <span className="text-sky-500 font-black text-xs sm:text-xl uppercase tracking-widest leading-none">Neuronas</span>
+                            <span className="text-4xl font-extrabold text-[#2C3E45] tracking-tighter leading-none">{session.neurons}</span>
+                            <span className="text-[#8B9DA8] font-bold text-xs uppercase tracking-wider leading-none">Neuronas</span>
                         </div>
-                        <p className="text-[8px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-[0.3em] mb-4 sm:mb-6">Activadas en esta sesión</p>
+                        <p className="text-[9px] font-bold text-[#BCC8D0] uppercase tracking-wider mb-4">Activadas en esta sesión</p>
 
                         {session.streak >= 2 && (
-                            <div className="px-3 py-1.5 bg-amber-50 rounded-xl sm:rounded-2xl border border-amber-100 flex items-center gap-2 animate-bounce accelerated">
-                                <span className="text-base sm:text-lg">🔥</span>
-                                <span className="text-[9px] sm:text-xs font-black text-amber-700 uppercase">Racha de {session.streak}</span>
+                            <div className="px-3 py-1.5 bg-[#C86D51]/10 rounded-2xl border border-[#C86D51]/20 flex items-center gap-2 animate-fade-up">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                                <span className="text-[10px] font-bold text-[#C86D51] uppercase">Racha de {session.streak}</span>
                             </div>
                         )}
                     </div>
 
-                    <div className="mt-6 sm:mt-8 w-full bg-slate-100 h-3 sm:h-4 rounded-full overflow-hidden border border-slate-50 relative">
+                    <div className="mt-5 w-full bg-[#F4F3EF] h-3 rounded-full overflow-hidden shadow-inner">
                         <div
-                            className={`h-full transition-all duration-[2000ms] ease-out bg-linear-to-r from-sky-400 via-blue-500 to-indigo-600 accelerated`}
+                            className="h-full transition-all duration-[2000ms] ease-out bg-gradient-to-r from-[#C86D51] via-[#E2E8E4] to-[#4A7C59] accelerated"
                             style={{ width: `${Math.min(percentage, 100)}%` }}
                         />
                     </div>
-                    <div className="mt-2 sm:mt-3 flex justify-between items-center px-1">
-                        <span className="text-[8px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-widest">Nivel de Sinapsis</span>
-                        <span className="text-[10px] sm:text-xs font-black text-sky-600">{percentage}%</span>
+                    <div className="mt-2 flex justify-between items-center px-1">
+                        <span className="text-[8px] font-bold text-[#BCC8D0] uppercase tracking-wider">Nivel de Sinapsis</span>
+                        <span className="text-[10px] font-bold text-[#2C3E45]">{percentage}%</span>
                     </div>
                 </div>
 
-                {/* Action Button - Sticky at bottom of scroll area */}
+                {/* Action Button */}
                 <button
                     onClick={onRestart}
-                    className=" cursor-pointer w-full py-4 sm:py-5 bg-slate-900 text-white font-bold rounded-xl sm:rounded-2xl shadow-xl hover:bg-slate-800 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 group shrink-0 accelerated mt-auto"
+                    className="cursor-pointer w-full py-4 bg-[#2C3E45] text-white font-bold rounded-2xl shadow-[0px_10px_30px_rgba(0,0,0,0.06)] hover:bg-[#3a5260] hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-3 group shrink-0 accelerated mt-auto"
                 >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-[-45deg] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
-                    <span className="text-sm sm:text-base">Continuar</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 group-hover:rotate-[-45deg] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
+                    <span className="text-sm">Continuar</span>
                 </button>
             </div>
         </div>
